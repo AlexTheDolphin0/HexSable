@@ -15,10 +15,10 @@ class OpSubLevelMassCenter : ConstMediaAction {
         args: List<Iota>,
         env: CastingEnvironment
     ): List<Iota> {
-        val s = args.getSubLevel(env.world, 0, argc) ?: return listOf(NullIota.INSTANCE)
+        val s = args.getSubLevel(env.world, 0, argc) ?: return listOf(NullIota())
         //TODO(Implement sublevel range assertion; make sure to use bounds of sublevel instead of center)
         s as ServerSubLevel
-        val massCenter = s.massTracker.centerOfMass?.toVec3() ?: return listOf(NullIota.INSTANCE)
+        val massCenter = s.massTracker.centerOfMass?.toVec3() ?: return listOf(NullIota())
         return listOf(Vec3Iota(s.logicalPose().transformPosition(massCenter)))
     }
 }

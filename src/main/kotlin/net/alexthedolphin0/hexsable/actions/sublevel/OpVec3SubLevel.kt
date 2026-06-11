@@ -2,7 +2,6 @@ package net.alexthedolphin0.hexsable.actions.sublevel
 
 import at.petrak.hexcasting.api.casting.castables.ConstMediaAction
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
-import at.petrak.hexcasting.api.casting.getCachedEntity
 import at.petrak.hexcasting.api.casting.getEntity
 import at.petrak.hexcasting.api.casting.getVec3
 import at.petrak.hexcasting.api.casting.iota.Iota
@@ -22,7 +21,7 @@ class OpVec3SubLevel : ConstMediaAction {
         val v = args.getVec3(0, argc)
         return listOf(
             SubLevelIota(
-                Sable.HELPER.getContaining(env.world, v)?.uniqueId ?: return listOf(NullIota.INSTANCE)
+                Sable.HELPER.getContaining(env.world, v)?.uniqueId ?: return listOf(NullIota())
             )
         )
         //env.assertEntityInRange

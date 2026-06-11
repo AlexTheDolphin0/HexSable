@@ -15,7 +15,7 @@ class OpSubLevelVelocity : ConstMediaAction {
         args: List<Iota>,
         env: CastingEnvironment
     ): List<Iota> {
-        val s = (args.getSubLevel(env.world, 0, argc) ?: return listOf(NullIota.INSTANCE)) as ServerSubLevel
+        val s = (args.getSubLevel(env.world, 0, argc) ?: return listOf(NullIota())) as ServerSubLevel
         //TODO(Implement sublevel range assertion; make sure to use bounds of sublevel instead of center)
         return listOf(Vec3Iota(s.latestLinearVelocity.toVec3()))
     }
