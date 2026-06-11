@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.alexthedolphin0.hexsable.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CastingEnvironmentMixin",
+    "CircleCastEnvMixin",
+    "OpEntityRaycastMixin",
+    "Vec3IotaMixin"
+  ],
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
