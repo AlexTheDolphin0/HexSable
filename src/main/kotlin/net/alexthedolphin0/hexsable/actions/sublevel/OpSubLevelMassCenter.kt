@@ -19,6 +19,6 @@ class OpSubLevelMassCenter : ConstMediaAction {
         //TODO(Implement sublevel range assertion; make sure to use bounds of sublevel instead of center)
         s as ServerSubLevel
         val massCenter = s.massTracker.centerOfMass?.toVec3() ?: return listOf(NullIota.INSTANCE)
-        return listOf(Vec3Iota(massCenter))
+        return listOf(Vec3Iota(s.logicalPose().transformPosition(massCenter)))
     }
 }

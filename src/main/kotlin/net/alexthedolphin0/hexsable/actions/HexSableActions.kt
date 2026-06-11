@@ -13,6 +13,7 @@ import net.alexthedolphin0.hexsable.actions.sublevel.OpSubLevelMass
 import net.alexthedolphin0.hexsable.actions.sublevel.OpSubLevelMassCenter
 import net.alexthedolphin0.hexsable.actions.sublevel.OpSubLevelOrientation
 import net.alexthedolphin0.hexsable.actions.sublevel.OpSubLevelPosition
+import net.alexthedolphin0.hexsable.actions.sublevel.OpSubLevelVelocity
 import net.alexthedolphin0.hexsable.actions.sublevel.OpVec3SubLevel
 import net.alexthedolphin0.hexsable.iota.QuaternionIota
 import net.minecraft.core.Registry
@@ -98,6 +99,14 @@ object HexSableActions {
             ActionRegistryEntry(
                 fromAngles("waa", HexDir.EAST),
                 OpSubLevelPosition()
+            )
+        )
+        Registry.register(
+            HexActions.REGISTRY,
+            ResourceLocation.fromNamespaceAndPath(HexSable.ID,"get_sublevel_velocity"),
+            ActionRegistryEntry(
+                fromAngles("wwq", HexDir.EAST),
+                OpSubLevelVelocity()
             )
         )
         Registry.register(
